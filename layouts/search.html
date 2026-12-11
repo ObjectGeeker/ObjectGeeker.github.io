@@ -1,0 +1,27 @@
+{{ define "head" }}
+<link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
+<script defer src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
+{{ end }}
+
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+<div id="article-search"></div>
+<p id="search-unavailable" class="empty" hidden>搜索索引暂不可用。{{ with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">浏览全部文章</a>{{ end }}</p>
+<noscript><p class="empty">搜索需要启用 JavaScript。{{ with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">浏览全部文章</a>{{ end }}</p></noscript>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof PagefindUI !== "function") {
+      document.getElementById("search-unavailable").hidden = false;
+      return;
+    }
+    new PagefindUI({
+      element: "#article-search",
+      bundlePath: {{ "pagefind/" | relURL }},
+      baseUrl: {{ site.Home.RelPermalink }},
+      showImages: false,
+      showSubResults: false,
+      translations: { placeholder: "搜索文章标题或正文" }
+    });
+  });
+</script>
+{{ end }}

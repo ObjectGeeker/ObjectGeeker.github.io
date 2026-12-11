@@ -2,6 +2,7 @@
 title = '从一篇 Markdown 开始'
 date = 2026-12-11T00:00:00+08:00
 description = '用 Hugo 写一篇文章，从创建草稿、本地预览到发布。'
+categories = ['建站']
 tags = ['Hugo', '博客']
 +++
 

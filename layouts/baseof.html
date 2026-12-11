@@ -15,6 +15,7 @@
   {{- with resources.Get "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{- end }}
+  {{- block "head" . }}{{ end }}
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>

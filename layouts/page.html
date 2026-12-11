@@ -1,10 +1,11 @@
 {{ define "main" }}
-<article>
+<article{{ if eq .Section "posts" }} data-pagefind-body{{ end }}>
   <header class="page-title">
-    <h1>{{ .Title }}</h1>
+    <h1{{ if eq .Section "posts" }} data-pagefind-meta="title"{{ end }}>{{ .Title }}</h1>
     {{ if eq .Section "posts" }}
-      <div class="article-meta">
+      <div class="article-meta" data-pagefind-ignore>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}" data-pagefind-filter="分类">{{ .LinkTitle }}</a>{{ end }}
         {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
       </div>
     {{ end }}

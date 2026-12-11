@@ -1,11 +1,12 @@
 baseURL = 'http://localhost:1313/'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh'
-title = '个人博客'
+title = 'Object 的技术空间'
 timeZone = 'Asia/Shanghai'
 hasCJKLanguage = true
 
 [taxonomies]
+  category = 'categories'
   tag = 'tags'
 
 [markup.highlight]
@@ -34,6 +35,10 @@ hasCJKLanguage = true
   pageRef = '/archive'
   weight = 30
 [[menus.main]]
+  name = '分类'
+  pageRef = '/categories'
+  weight = 35
+[[menus.main]]
   name = '标签'
   pageRef = '/tags'
   weight = 40
@@ -41,3 +46,7 @@ hasCJKLanguage = true
   name = '关于'
   pageRef = '/about'
   weight = 50
+[[menus.main]]
+  name = '搜索'
+  pageRef = '/search'
+  weight = 60

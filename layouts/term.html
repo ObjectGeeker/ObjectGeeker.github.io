@@ -1,4 +1,4 @@
 {{ define "main" }}
-<h1 class="page-title">#{{ .LinkTitle }}</h1>
+<h1 class="page-title">{{ if eq .Data.Plural "tags" }}#{{ end }}{{ .LinkTitle }}</h1>
 {{ partial "post-list.html" .RegularPages.ByDate.Reverse }}
 {{ end }}

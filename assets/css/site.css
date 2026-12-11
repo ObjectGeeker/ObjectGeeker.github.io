@@ -64,6 +64,15 @@ main { flex: 1; padding-block: clamp(2.5rem, 7vw, 5rem) 4rem; }
 .tag-list span, .empty { color: var(--muted); font-size: .875rem; }
 .empty { margin-top: 1rem; }
 
+#article-search {
+  --pagefind-ui-primary: var(--accent);
+  --pagefind-ui-text: var(--ink);
+  --pagefind-ui-background: var(--paper);
+  --pagefind-ui-border: var(--line);
+  --pagefind-ui-tag: var(--panel);
+  --pagefind-ui-font: inherit;
+}
+
 .prose { line-height: 1.85; overflow-wrap: anywhere; }
 .prose > * + * { margin-block-start: 1rem; }
 .prose h2, .prose h3 { margin-block-start: 2rem; }

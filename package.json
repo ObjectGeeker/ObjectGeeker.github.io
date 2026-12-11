@@ -1,0 +1,12 @@
+{
+  "name": "personal-blog",
+  "private": true,
+  "scripts": {
+    "build": "hugo build --gc --minify --panicOnWarning --cleanDestinationDir",
+    "postbuild": "pagefind --site public --glob \"posts/*/**/index.html\"",
+    "preview": "npm run postbuild -- --serve"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  }
+}
