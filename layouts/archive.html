@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+{{- $posts := site.GetPage "/posts" }}
+{{- range $posts.RegularPages.GroupByDate "2006" "desc" }}
+  <section class="archive-year" aria-label="{{ .Key }} 年">
+    <h2>{{ .Key }}</h2>
+    {{ partial "post-list.html" .Pages.ByDate.Reverse }}
+  </section>
+{{- else }}
+  <p class="empty">还没有发布文章。</p>
+{{- end }}
+{{ end }}

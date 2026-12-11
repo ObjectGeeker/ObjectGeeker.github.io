@@ -1,0 +1,43 @@
+baseURL = 'http://localhost:1313/'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh'
+title = '个人博客'
+timeZone = 'Asia/Shanghai'
+hasCJKLanguage = true
+
+[taxonomies]
+  tag = 'tags'
+
+[markup.highlight]
+  codeFences = false
+
+[params]
+  description = '关于技术、阅读和日常的笔记。'
+  # github = 'https://github.com/your-account'
+
+[outputs]
+  home = ['HTML', 'RSS']
+  section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
+
+[[menus.main]]
+  name = '首页'
+  pageRef = '/'
+  weight = 10
+[[menus.main]]
+  name = '文章'
+  pageRef = '/posts'
+  weight = 20
+[[menus.main]]
+  name = '归档'
+  pageRef = '/archive'
+  weight = 30
+[[menus.main]]
+  name = '标签'
+  pageRef = '/tags'
+  weight = 40
+[[menus.main]]
+  name = '关于'
+  pageRef = '/about'
+  weight = 50

@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+<ul class="tag-list">
+  {{- range .Data.Terms.Alphabetical }}
+  <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} <span>{{ .Count }} 篇</span></a></li>
+  {{- else }}
+  <li class="empty">还没有标签。</li>
+  {{- end }}
+</ul>
+{{ end }}

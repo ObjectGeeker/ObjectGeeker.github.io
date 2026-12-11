@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ site.Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+</section>
+<section aria-labelledby="recent-heading">
+  <div class="section-heading">
+    <h2 id="recent-heading">近期文章</h2>
+    {{- with site.GetPage "/posts" }}
+    <a href="{{ .RelPermalink }}">查看全部 <span aria-hidden="true">↗</span></a>
+    {{- end }}
+  </div>
+  {{- $posts := site.GetPage "/posts" }}
+  {{- partial "post-list.html" (first 5 $posts.RegularPages.ByDate.Reverse) }}
+</section>
+{{ end }}

@@ -1,0 +1,13 @@
+{{ with . }}
+<ul class="post-list">
+  {{- range . }}
+  <li>
+    <p class="post-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    {{- with .Description }}<p class="post-summary">{{ . }}</p>{{ end }}
+  </li>
+  {{- end }}
+</ul>
+{{ else }}
+<p class="empty">还没有发布文章。</p>
+{{ end }}
